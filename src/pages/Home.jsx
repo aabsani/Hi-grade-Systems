@@ -125,6 +125,10 @@ function Home() {
             </div>
           </div>
         </div>
+        <Link to="/what-we-do" className={styles.servicesCta}>
+          <span>Explore what we do</span>
+          <FaArrowRight aria-hidden="true" />
+        </Link>
       </section>
     </>
   );
