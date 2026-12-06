@@ -17,7 +17,7 @@ function Home() {
   return (
     <>
       {/* main section on homepage */}
-      <section className={styles.home}>
+      <section className={styles.home} id="home">
         {/* carousel slider */}
         <Swiper
           spaceBetween={30}
