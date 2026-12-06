@@ -84,6 +84,48 @@ function Home() {
           </div>
         </div>
       </section>
+
+      <section className={styles.servicesSection} aria-labelledby="services-title">
+        <img
+          className={styles.servicesBackground}
+          src="/images/homepage-section-bg.jpg"
+          alt=""
+          aria-hidden="true"
+        />
+        <div className={styles.servicesShade} aria-hidden="true" />
+        <div className={styles.servicesContent}>
+          <span className={styles.servicesEyebrow}>What We Do</span>
+          <h1 className={styles.servicesTitle} id="services-title">
+            Provide Solutions That Create Value.
+          </h1>
+          <div className={styles.servicesList}>
+            <div className={styles.serviceItem}>
+              <span>Real Estate</span>
+              <p>
+                We operate in different areas of real estate; we design,
+                construct and manage projects. In other words, we build your
+                dreams and bring them to reality.
+              </p>
+            </div>
+            <div className={styles.serviceItem}>
+              <span>Fiscal Management</span>
+              <p>
+                In the sector of public finance and fiscal policy, our team of
+                experts provide practical, results-driven advice on revenue
+                planning, budgeting and policy design.
+              </p>
+            </div>
+            <div className={styles.serviceItem}>
+              <span>Road Management</span>
+              <p>
+                We repair potholes and restore road surfaces to make journeys
+                smoother and safer for motorists, because better roads protect
+                lives and keep communities moving.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
