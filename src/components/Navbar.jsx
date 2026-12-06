@@ -10,6 +10,10 @@ function Navbar() {
   // handle navbar scrolling state
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
+  // handle dropdown menu state for about us on homepage
+  const [aboutMenuOpen, setAboutMenuOpen] = useState(false);
+// console.log(aboutMenuOpen);
+
   const previousScrollY = useRef(0);
 
   // useEffect for listening to scrolling event, to change navbar appearance
@@ -44,16 +48,62 @@ function Navbar() {
         <img src="/images/logo.png" alt="logo" className={styles.logo} />
       </NavLink>
 
-      <ul>
+      <ul className={styles.navLinks}>
         <li>
           <NavLink to="/" className={styles.navItem}>
             Home
           </NavLink>
         </li>
-        <li>
-          <NavLink to="/about" className={styles.navItem}>
+        {/* list for the dropdown box when hover over about us */}
+        <li
+          className={styles.navDropdown}
+          onMouseEnter={() => setAboutMenuOpen(true)}
+          onMouseLeave={() => setAboutMenuOpen(false)}
+          onFocus={() => setAboutMenuOpen(true)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) {
+              setAboutMenuOpen(false);
+            }
+          }}
+        >
+          <NavLink
+            to="/about"
+            className={styles.navItem}
+            aria-haspopup="true"
+            aria-expanded={aboutMenuOpen}
+          >
             About Us
+            <span
+              className={`${styles.dropdownArrow} ${
+                aboutMenuOpen ? styles.dropdownArrowOpen : ""
+              }`}
+              aria-hidden="true"
+            />
           </NavLink>
+          <ul
+            className={`${styles.dropdownMenu} ${
+              aboutMenuOpen ? styles.dropdownMenuOpen : ""
+            }`}
+          >
+            <li>
+              <NavLink
+                to="/about"
+                className={styles.dropdownLink}
+                onClick={() => setAboutMenuOpen(false)}
+              >
+                Who We Are
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/what-we-do"
+                className={styles.dropdownLink}
+                onClick={() => setAboutMenuOpen(false)}
+              >
+                What We Do
+              </NavLink>
+            </li>
+          </ul>
         </li>
         <li>
           <NavLink to="/services" className={styles.navItem}>

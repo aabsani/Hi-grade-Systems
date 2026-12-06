@@ -19,7 +19,7 @@
 
 /* styling for navbar appearance when page is scrolled down */
 .navbarScrolled {
-  background-color: #00000094;
+  background-color: #000000ea;
   color: #fff;
   padding: 0.2rem 1rem;
 }
@@ -32,6 +32,9 @@
 /* Navbar's NavLink elements */
 .navItem {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   padding: 0.35rem 0.6rem 0.55rem;
   letter-spacing: 0.04em;
   text-shadow:
@@ -39,6 +42,21 @@
     0 0 8px rgba(0, 0, 0, 0.65);
   text-transform: uppercase;
   text-decoration: none;
+}
+
+.dropdownArrow {
+  width: 0.4rem;
+  height: 0.4rem;
+  flex: 0 0 auto;
+  margin-top: -0.15rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.25s ease;
+}
+
+.dropdownArrowOpen {
+  transform: rotate(-135deg);
 }
 
 /* Hover underline effect */
@@ -70,10 +88,80 @@
   border-radius: 50px;
 }
 
-.navbar ul {
+.navLinks {
   list-style: none;
   display: flex;
+  align-items: center;
   gap: clamp(1rem, 2.5vw, 3rem);
+}
+
+.navDropdown {
+  position: relative;
+}
+
+.navDropdown > .navItem {
+  gap: 0.8rem;
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  left: 50%;
+  z-index: 20;
+  display: none;
+  min-width: 12rem;
+  margin: 0;
+  padding: 0.5rem 0;
+  transform: translateX(-50%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.5rem;
+  background-color: #111;
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.3);
+  list-style: none;
+}
+
+.dropdownMenu::before {
+  position: absolute;
+  top: -0.75rem;
+  right: 0;
+  left: 0;
+  height: 0.75rem;
+  content: "";
+}
+
+.dropdownMenuOpen {
+  display: block;
+}
+
+.dropdownMenu > li + li {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.dropdownLink {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.25rem;
+  color: #fff;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.dropdownLink:hover,
+.dropdownLink:focus-visible {
+  transform: translateY(-2px);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #8ce99a;
+}
+
+.dropdownLink.active {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #8ce99a;
 }
 
 .navbar .navItem {
@@ -103,7 +191,7 @@
     padding: 0.75rem 1.25rem;
   }
 
-  .navbar ul {
+  .navLinks {
     gap: 0.75rem;
   }
 
@@ -127,7 +215,7 @@
     background-color: #000;
   }
 
-  .navbar ul {
+  .navLinks {
     grid-column: 1 / -1;
     justify-content: center;
     flex-wrap: wrap;
@@ -156,7 +244,7 @@
     padding-left: 0.5rem;
   }
 
-  .navbar ul {
+  .navLinks {
     column-gap: 0.35rem;
   }
 
