@@ -12,7 +12,7 @@ function Navbar() {
   const [hidden, setHidden] = useState(false);
   // handle dropdown menu state for about us on homepage
   const [aboutMenuOpen, setAboutMenuOpen] = useState(false);
-// console.log(aboutMenuOpen);
+  const [projectsMenuOpen, setProjectsMenuOpen] = useState(false);
 
   const previousScrollY = useRef(0);
 
@@ -49,11 +49,6 @@ function Navbar() {
       </NavLink>
 
       <ul className={styles.navLinks}>
-        <li>
-          <NavLink to="/" className={styles.navItem}>
-            Home
-          </NavLink>
-        </li>
         {/* list for the dropdown box when hover over about us */}
         <li
           className={styles.navDropdown}
@@ -101,6 +96,65 @@ function Navbar() {
                 onClick={() => setAboutMenuOpen(false)}
               >
                 What We Do
+              </NavLink>
+            </li>
+          </ul>
+        </li>
+        <li
+          className={styles.navDropdown}
+          onMouseEnter={() => setProjectsMenuOpen(true)}
+          onMouseLeave={() => setProjectsMenuOpen(false)}
+          onFocus={() => setProjectsMenuOpen(true)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) {
+              setProjectsMenuOpen(false);
+            }
+          }}
+        >
+          <NavLink
+            to="/projects"
+            className={styles.navItem}
+            aria-haspopup="true"
+            aria-expanded={projectsMenuOpen}
+          >
+            Projects
+            <span
+              className={`${styles.dropdownArrow} ${
+                projectsMenuOpen ? styles.dropdownArrowOpen : ""
+              }`}
+              aria-hidden="true"
+            />
+          </NavLink>
+          <ul
+            className={`${styles.dropdownMenu} ${
+              projectsMenuOpen ? styles.dropdownMenuOpen : ""
+            }`}
+          >
+            <li>
+              <NavLink
+                to="/projects/hgs-wuye"
+                className={styles.dropdownLink}
+                onClick={() => setProjectsMenuOpen(false)}
+              >
+                HGS Wuye
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/projects/hgs-life-camp"
+                className={styles.dropdownLink}
+                onClick={() => setProjectsMenuOpen(false)}
+              >
+                HGS Life Camp
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/projects/hgs-dakibiyu"
+                className={styles.dropdownLink}
+                onClick={() => setProjectsMenuOpen(false)}
+              >
+                HGS Dakibiyu
               </NavLink>
             </li>
           </ul>

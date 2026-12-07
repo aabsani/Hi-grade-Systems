@@ -1,14 +1,17 @@
 
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Home from './pages/Home';
 import About from './pages/About';
-import Services from './pages/Services';
-import Projects from './pages/Projects';
 import Contact from './pages/Contact';
-import WhatWeDo from './pages/WhatWeDo';
-import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import Home from './pages/Home';
+import Navbar from './components/Navbar';
+import Projects from './pages/Projects';
+import HgsWuye from './pages/HgsWuye';
+import HgsLifeCamp from './pages/HgsLifeCamp';
+import HgsDakibiyu from './pages/HgsDakibiyu';
+import Services from './pages/Services';
+import WhatWeDo from './pages/WhatWeDo';
 
 function App() {
   return (
@@ -19,6 +22,9 @@ function App() {
         <Route path="/about" element={<About />} />
         <Route path="/services" element={<Services />} />
         <Route path="/projects" element={<Projects />} />
+        <Route path="/projects/hgs-wuye" element={<HgsWuye />} />
+        <Route path="/projects/hgs-life-camp" element={<HgsLifeCamp />} />
+        <Route path="/projects/hgs-dakibiyu" element={<HgsDakibiyu />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/what-we-do" element={<WhatWeDo />} />
       </Routes>

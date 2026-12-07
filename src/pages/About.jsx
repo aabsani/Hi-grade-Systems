@@ -3,10 +3,10 @@ import React from 'react';
 
 function About() {
   return (
-    <div>
-      <h1>About Page</h1>
-      <p>Content coming soon...</p>
-    </div>
+    <section>
+      <h1>About Us</h1>
+      <span>Home</span>
+    </section>
   );
 }
 

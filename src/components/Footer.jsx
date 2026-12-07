@@ -18,7 +18,7 @@ function Footer() {
             <li><Link to="/about">About Us</Link></li>
             <li><Link to="/services">Services</Link></li>
             <li><Link to="/contact">Contact Us</Link></li>
-            <li>Projects</li>
+            <li><Link to="/projects">Projects</Link></li>
           </ul>
         </div>
         <div className={styles.workTogether}>
