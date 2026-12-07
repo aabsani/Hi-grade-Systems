@@ -73,14 +73,14 @@ function Footer() {
             &copy; {new Date().getFullYear()} Hi-Grade Systems Limited. All
             rights reserved.
           </p>
-          <Link
-            to="/#home"
+          <button
+            type="button"
             className={styles.backToHome}
-            aria-label="Back to home"
+            aria-label="Back to top"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           >
             <FaArrowUp aria-hidden="true" />
-          </Link>
+          </button>
         </div>
       </div>
     </footer>
