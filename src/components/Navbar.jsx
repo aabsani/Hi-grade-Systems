@@ -91,11 +91,11 @@ function Navbar() {
             </li>
             <li>
               <NavLink
-                to="/what-we-do"
+                to="/our-approach"
                 className={styles.dropdownLink}
                 onClick={() => setAboutMenuOpen(false)}
               >
-                What We Do
+                Our Approach
               </NavLink>
             </li>
           </ul>
