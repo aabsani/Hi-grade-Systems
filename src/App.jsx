@@ -5,13 +5,14 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 import Footer from './components/Footer';
 import Home from './pages/Home';
-import Navbar from './components/Navbar';
-import Projects from './pages/Projects';
 import HgsWuye from './pages/HgsWuye';
 import HgsLifeCamp from './pages/HgsLifeCamp';
 import HgsDakibiyu from './pages/HgsDakibiyu';
+import Projects from './pages/Projects';
+import Navbar from './components/Navbar';
+import OurApproach from './pages/OurApproach';
 import Services from './pages/Services';
-import WhatWeDo from './pages/WhatWeDo';
+
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -37,7 +38,7 @@ function App() {
         <Route path="/projects/hgs-life-camp" element={<HgsLifeCamp />} />
         <Route path="/projects/hgs-dakibiyu" element={<HgsDakibiyu />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/what-we-do" element={<WhatWeDo />} />
+        <Route path="/our-approach" element={<OurApproach />} />
       </Routes>
       <Footer />
     </Router>

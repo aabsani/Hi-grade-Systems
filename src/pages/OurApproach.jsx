@@ -1,4 +1,4 @@
-function WhatWeDo() {
+function OurApproach() {
   return (
     <div>
       <h1>What We Do</h1>
@@ -7,4 +7,4 @@ function WhatWeDo() {
   );
 }
 
-export default WhatWeDo;
+export default OurApproach;
