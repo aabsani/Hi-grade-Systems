@@ -5,12 +5,18 @@ import { Link } from 'react-router-dom';
 import styles from './About.module.css';
 
 function About() {
+  const pageRef = React.useRef(null);
+
   React.useEffect(() => {
-    const elements = document.querySelectorAll('[data-reveal]');
+    if (!pageRef.current) return;
+
+    const elements = pageRef.current.querySelectorAll('[data-reveal]');
 
     if (!('IntersectionObserver' in window)) {
-      elements.forEach((element) => element.classList.add(styles.revealVisible));
-      return undefined;
+      elements.forEach((element) => {
+        element.classList.add(styles.revealVisible);
+      });
+      return;
     }
 
     const observer = new IntersectionObserver(
@@ -22,16 +28,18 @@ function About() {
           }
         });
       },
-      { threshold: 0.14, rootMargin: '0px 0px -40px' },
+      { threshold: 0.14 },
     );
 
-    elements.forEach((element) => observer.observe(element));
+    elements.forEach((element) => {
+      observer.observe(element);
+    });
 
     return () => observer.disconnect();
   }, []);
 
   return (
-    <>
+    <main ref={pageRef}>
       <section className={styles.hero} aria-labelledby="about-title">
         <img
           className={styles.heroImage}
@@ -179,7 +187,7 @@ function About() {
           </article>
         </div>
       </section>
-    </>
+    </main>
   );
 }
 
