@@ -6,18 +6,34 @@ import styles from "./PageHero.module.css";
 /**
  * Shared dark-overlay hero banner with breadcrumb trail for inner pages.
  */
-function PageHero({ title, image, titleId, breadcrumbs }) {
+function PageHero({
+  title,
+  image,
+  titleId,
+  breadcrumbs,
+  imagePosition = "center",
+  minHeight,
+}) {
   const generatedId = useId();
   const headingId = titleId ?? generatedId;
   const trail = breadcrumbs ?? [{ label: "Home", to: "/" }, { label: title }];
 
   return (
-    <section className={styles.hero} aria-labelledby={headingId}>
+    <section
+      className={styles.hero}
+      aria-labelledby={headingId}
+      style={minHeight ? { minHeight } : undefined}
+    >
       <img
         className={styles.heroImage}
         src={image}
         alt=""
         aria-hidden="true"
+        style={
+          imagePosition !== "center"
+            ? { objectPosition: imagePosition }
+            : undefined
+        }
       />
       <div className={styles.heroContent}>
         <h1 id={headingId}>{title}</h1>
