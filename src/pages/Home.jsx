@@ -8,10 +8,26 @@ import styles from "./Home.module.css";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { FaArrowRight } from "react-icons/fa";
-
-
 import { Pagination, Navigation } from "swiper/modules";
 import { Link } from "react-router-dom";
+
+const SERVICES = [
+  {
+    title: "Real Estate",
+    description:
+      "We operate in different areas of real estate; we design, construct and manage projects. In other words, we build your dreams and bring them to reality.",
+  },
+  {
+    title: "Fiscal Management",
+    description:
+      "In the sector of public finance and fiscal policy, our team of experts provide practical, results-driven advice on revenue planning, budgeting and policy design.",
+  },
+  {
+    title: "Road Management",
+    description:
+      "We repair potholes and restore road surfaces to make journeys smoother and safer for motorists, because better roads protect lives and keep communities moving.",
+  },
+];
 
 function Home() {
   return (
@@ -35,22 +51,18 @@ function Home() {
             <img src="/images/background-cover.jpeg" alt="Slide 2" />
           </SwiperSlide>
         </Swiper>
-        <div className={styles.overlay}></div> {/* ← dark overlay */}
+        <div className={styles.overlay} aria-hidden="true" />
         {/* overlay content */}
         <div className={styles.homeoverlay}>
           <h1>Welcome to Hi-Grade Systems Ltd</h1>
           <p>
-            Your one-stop destination for graded quality real estate construction 
+            Your one-stop destination for graded quality real estate construction
             <br />
-            & fiscal management consultancy.
+            &amp; fiscal management consultancy.
           </p>
-          <Link to="/about">
-            <button className={styles.btnHome}>
-              <div className={styles.homeAbout}>About Us</div>
-              <div>
-                <FaArrowRight />
-              </div>
-            </button>
+          <Link to="/about" className={styles.btnHome}>
+            <span>About Us</span>
+            <FaArrowRight aria-hidden="true" />
           </Link>
         </div>
       </section>
@@ -95,37 +107,19 @@ function Home() {
         <div className={styles.servicesShade} aria-hidden="true" />
         <div className={styles.servicesContent}>
           <span className={styles.servicesEyebrow}>What We Do</span>
-          <h1 className={styles.servicesTitle} id="services-title">
+          <h2 className={styles.servicesTitle} id="services-title">
             Provide Solutions That Create Value.
-          </h1>
+          </h2>
           <div className={styles.servicesList}>
-            <div className={styles.serviceItem}>
-              <span>Real Estate</span>
-              <p>
-                We operate in different areas of real estate; we design,
-                construct and manage projects. In other words, we build your
-                dreams and bring them to reality.
-              </p>
-            </div>
-            <div className={styles.serviceItem}>
-              <span>Fiscal Management</span>
-              <p>
-                In the sector of public finance and fiscal policy, our team of
-                experts provide practical, results-driven advice on revenue
-                planning, budgeting and policy design.
-              </p>
-            </div>
-            <div className={styles.serviceItem}>
-              <span>Road Management</span>
-              <p>
-                We repair potholes and restore road surfaces to make journeys
-                smoother and safer for motorists, because better roads protect
-                lives and keep communities moving.
-              </p>
-            </div>
+            {SERVICES.map(({ title, description }) => (
+              <div className={styles.serviceItem} key={title}>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+            ))}
           </div>
         </div>
-        <Link to="/what-we-do" className={styles.servicesCta}>
+        <Link to="/services" className={styles.servicesCta}>
           <span>Explore what we do</span>
           <FaArrowRight aria-hidden="true" />
         </Link>

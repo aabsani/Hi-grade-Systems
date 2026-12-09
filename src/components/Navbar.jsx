@@ -1,22 +1,39 @@
+import { useEffect, useRef, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
 import styles from "./Navbar.module.css";
 
-import React from "react";
-import { useState, useEffect, useRef } from "react";
-
-import { FaFacebookF, FaInstagram, FaXTwitter } from "react-icons/fa6";
-import { NavLink } from "react-router-dom";
+const NAV_ITEMS = [
+  {
+    label: "About Us",
+    to: "/about",
+    children: [
+      { label: "Who We Are", to: "/about", end: true },
+      { label: "Our Approach", to: "/our-approach" },
+    ],
+  },
+  {
+    label: "Projects",
+    to: "/projects",
+    children: [
+      { label: "HGS Wuye", to: "/projects/hgs-wuye" },
+      { label: "HGS Life Camp", to: "/projects/hgs-life-camp" },
+      { label: "HGS Dakibiyu", to: "/projects/hgs-dakibiyu" },
+    ],
+  },
+  { label: "Services", to: "/services" },
+  { label: "Contact Us", to: "/contact" },
+];
 
 function Navbar() {
-  // handle navbar scrolling state
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
-  // handle dropdown menu state for about us on homepage
-  const [aboutMenuOpen, setAboutMenuOpen] = useState(false);
-  const [projectsMenuOpen, setProjectsMenuOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
 
   const previousScrollY = useRef(0);
+  const navRef = useRef(null);
+  const lastPointerType = useRef("mouse");
+  const { pathname } = useLocation();
 
-  // useEffect for listening to scrolling event, to change navbar appearance
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
@@ -34,167 +51,169 @@ function Navbar() {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    setOpenDropdown(null);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (hidden) {
+      setOpenDropdown(null);
+    }
+  }, [hidden]);
+
+  useEffect(() => {
+    if (!openDropdown) return;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setOpenDropdown(null);
+      }
+    };
+
+    const handlePointerDown = (event) => {
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        setOpenDropdown(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [openDropdown]);
+
   return (
     <nav
+      ref={navRef}
       className={`${styles.navbar} ${scrolled ? styles.navbarScrolled : ""} ${
         hidden ? styles.navbarHidden : ""
       }`}
     >
-      <NavLink to="/">
+      <NavLink to="/" aria-label="Hi-Grade Systems Home">
         <img src="/images/logo.png" alt="logo" className={styles.logo} />
       </NavLink>
 
       <ul className={styles.navLinks}>
-        {/* list for the dropdown box when hover over about us */}
-        <li
-          className={styles.navDropdown}
-          onMouseEnter={() => setAboutMenuOpen(true)}
-          onMouseLeave={() => setAboutMenuOpen(false)}
-          onFocus={() => setAboutMenuOpen(true)}
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) {
-              setAboutMenuOpen(false);
-            }
-          }}
-        >
-          <NavLink
-            to="/about"
-            className={styles.navItem}
-            aria-haspopup="true"
-            aria-expanded={aboutMenuOpen}
-          >
-            About Us
-            <span
-              className={`${styles.dropdownArrow} ${
-                aboutMenuOpen ? styles.dropdownArrowOpen : ""
-              }`}
-              aria-hidden="true"
-            />
-          </NavLink>
-          <ul
-            className={`${styles.dropdownMenu} ${
-              aboutMenuOpen ? styles.dropdownMenuOpen : ""
-            }`}
-          >
-            <li>
-              <NavLink
-                to="/about"
-                className={styles.dropdownLink}
-                onClick={() => setAboutMenuOpen(false)}
-              >
-                Who We Are
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/our-approach"
-                className={styles.dropdownLink}
-                onClick={() => setAboutMenuOpen(false)}
-              >
-                Our Approach
-              </NavLink>
-            </li>
-          </ul>
-        </li>
-        <li
-          className={styles.navDropdown}
-          onMouseEnter={() => setProjectsMenuOpen(true)}
-          onMouseLeave={() => setProjectsMenuOpen(false)}
-          onFocus={() => setProjectsMenuOpen(true)}
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) {
-              setProjectsMenuOpen(false);
-            }
-          }}
-        >
-          <NavLink
-            to="/projects"
-            className={styles.navItem}
-            aria-haspopup="true"
-            aria-expanded={projectsMenuOpen}
-          >
-            Projects
-            <span
-              className={`${styles.dropdownArrow} ${
-                projectsMenuOpen ? styles.dropdownArrowOpen : ""
-              }`}
-              aria-hidden="true"
-            />
-          </NavLink>
-          <ul
-            className={`${styles.dropdownMenu} ${
-              projectsMenuOpen ? styles.dropdownMenuOpen : ""
-            }`}
-          >
-            <li>
-              <NavLink
-                to="/projects/hgs-wuye"
-                className={styles.dropdownLink}
-                onClick={() => setProjectsMenuOpen(false)}
-              >
-                HGS Wuye
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/projects/hgs-life-camp"
-                className={styles.dropdownLink}
-                onClick={() => setProjectsMenuOpen(false)}
-              >
-                HGS Life Camp
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/projects/hgs-dakibiyu"
-                className={styles.dropdownLink}
-                onClick={() => setProjectsMenuOpen(false)}
-              >
-                HGS Dakibiyu
-              </NavLink>
-            </li>
-          </ul>
-        </li>
-        <li>
-          <NavLink to="/services" className={styles.navItem}>
-            Services
-          </NavLink>
-        </li>
-        {/* <li>
-          <NavLink to="/gallery" className="nav-item">
-            Gallery
-          </NavLink>
-        </li> */}
-        <li>
-          <NavLink to="/contact" className={styles.navItem}>
-            Contact Us
-          </NavLink>
-        </li>
-      </ul>
+        {NAV_ITEMS.map((item) => {
+          if (!item.children) {
+            return (
+              <li key={item.to}>
+                <NavLink
+                  to={item.to}
+                  className={({ isActive }) =>
+                    `${styles.navItem} ${isActive ? styles.navItemActive : ""}`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              </li>
+            );
+          }
 
-      {/* <div className={styles.socialIcons}>
-        <a
-          href="https://facebook.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <FaFacebookF size={12} />
-        </a>
-        <a
-          href="https://instagram.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <FaInstagram size={12} />
-        </a>
-        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">
-          <FaXTwitter size={12} />
-        </a>
-      </div> */}
+          const isOpen = openDropdown === item.label;
+          const isChildActive = item.children.some(
+            (child) => child.to === pathname,
+          );
+
+          return (
+            <li
+              key={item.to}
+              className={styles.navDropdown}
+              onPointerEnter={(event) => {
+                if (event.pointerType === "mouse") {
+                  setOpenDropdown(item.label);
+                }
+              }}
+              onPointerLeave={(event) => {
+                if (event.pointerType === "mouse") {
+                  setOpenDropdown(null);
+                }
+              }}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) {
+                  setOpenDropdown(null);
+                }
+              }}
+            >
+              <div className={styles.navDropdownTrigger}>
+                <NavLink
+                  to={item.to}
+                  className={({ isActive }) =>
+                    `${styles.navItem} ${
+                      isActive || isChildActive ? styles.navItemActive : ""
+                    }`
+                  }
+                  onPointerDown={(event) => {
+                    lastPointerType.current = event.pointerType;
+                  }}
+                  onKeyDown={() => {
+                    lastPointerType.current = "keyboard";
+                  }}
+                  onClick={(event) => {
+                    const isTouch =
+                      lastPointerType.current === "touch" ||
+                      lastPointerType.current === "pen";
+                    lastPointerType.current = "mouse";
+
+                    if (isTouch && !isOpen) {
+                      event.preventDefault();
+                      setOpenDropdown(item.label);
+                      return;
+                    }
+
+                    setOpenDropdown(null);
+                  }}
+                >
+                  {item.label}
+                </NavLink>
+                <button
+                  type="button"
+                  className={styles.dropdownToggle}
+                  aria-haspopup="true"
+                  aria-expanded={isOpen}
+                  aria-label={`Toggle ${item.label} menu`}
+                  onClick={() => setOpenDropdown(isOpen ? null : item.label)}
+                >
+                  <span
+                    className={`${styles.dropdownArrow} ${
+                      isOpen ? styles.dropdownArrowOpen : ""
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+              <ul
+                className={`${styles.dropdownMenu} ${
+                  isOpen ? styles.dropdownMenuOpen : ""
+                }`}
+              >
+                {item.children.map((child) => (
+                  <li key={child.to}>
+                    <NavLink
+                      to={child.to}
+                      end={child.end}
+                      className={({ isActive }) =>
+                        `${styles.dropdownLink} ${
+                          isActive ? styles.dropdownLinkActive : ""
+                        }`
+                      }
+                      onClick={() => setOpenDropdown(null)}
+                    >
+                      {child.label}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          );
+        })}
+      </ul>
     </nav>
   );
 }

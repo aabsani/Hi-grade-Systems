@@ -1,77 +1,11 @@
-.hero {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: flex-end;
-  min-height: 400px;
-  padding: 0 clamp(1.5rem, 6vw, 6rem) 2rem;
-  overflow: hidden;
-  color: #fff;
-  background-color: #242a2e;
-}
-
-.hero::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 0.78) 0%,
-    rgba(0, 0, 0, 0.58) 65%,
-    rgba(0, 0, 0, 0.45) 100%
-  );
-  content: "";
-}
-
-.heroImage {
-  position: absolute;
-  z-index: -2;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.heroContent {
-  position: relative;
-  z-index: 1;
-}
-
-.heroContent h1 {
-  margin-bottom: 0.35rem;
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.2;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
-}
-
-.breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  font-size: 0.95rem;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
-}
-
-.breadcrumb a:hover,
-.breadcrumb a:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.breadcrumb svg {
-  color: var(--color-brand--1);
-  font-size: 0.8rem;
-}
-
 .aboutContent {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
   gap: clamp(2.5rem, 7vw, 6rem);
-  max-width: 1400px;
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: clamp(3rem, 7vw, 5rem) clamp(1.5rem, 6vw, 6rem);
+  padding: clamp(3rem, 7vw, 5rem) var(--gutter);
 }
 
 .aboutImageFrame {
@@ -102,18 +36,20 @@
   min-width: 0;
 }
 
-.aboutCopy h4 {
+.aboutCopy .aboutEyebrow {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  color: #2f9e44;
+  margin-bottom: 0;
+  color: var(--color-brand--1-dark);
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.16em;
+  line-height: 1.2;
   text-transform: uppercase;
 }
 
-.aboutCopy h4::before {
+.aboutEyebrow::before {
   width: 1.75rem;
   height: 2px;
   background-color: currentColor;
@@ -122,7 +58,7 @@
 
 .aboutContent h2 {
   margin: 0.55rem 0 1.25rem;
-  color: #242a2e;
+  color: var(--color-dark--0);
   font-size: clamp(2rem, 3.5vw, 3.1rem);
   font-weight: 800;
   letter-spacing: -0.045em;
@@ -132,7 +68,7 @@
 .aboutContent p {
   max-width: 75ch;
   margin-bottom: 0.9rem;
-  color: #596168;
+  color: var(--color-muted);
   font-size: clamp(0.95rem, 1.1vw, 1.05rem);
   line-height: 1.8;
 }
@@ -149,7 +85,7 @@
 .sectionDivider {
   position: relative;
   height: 1px;
-  margin: 0 clamp(1.5rem, 6vw, 6rem);
+  margin: 0 var(--gutter);
   background: linear-gradient(
     90deg,
     transparent 0,
@@ -167,15 +103,15 @@
   height: 0.75rem;
   border: 2px solid #fff;
   border-radius: 50%;
-  background: #37b24d;
+  background: var(--color-brand--1);
   box-shadow: 0 0 0 1px rgba(55, 178, 77, 0.35);
   transform: translate(-50%, -50%);
 }
 
 .ethos {
-  max-width: 1400px;
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: clamp(3.5rem, 7vw, 6rem) clamp(1.5rem, 6vw, 6rem);
+  padding: clamp(3.5rem, 7vw, 6rem) var(--gutter);
 }
 
 .ethosEyebrow {
@@ -183,7 +119,7 @@
   align-items: center;
   gap: 0.65rem;
   margin: 0;
-  color: #2f9e44;
+  color: var(--color-brand--1-dark);
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -199,7 +135,7 @@
 
 .ethosHeading {
   margin: 0.55rem 0 clamp(1.75rem, 4vw, 2.5rem);
-  color: #242a2e;
+  color: var(--color-dark--0);
   font-size: clamp(2.35rem, 5vw, 4.25rem);
   font-weight: 800;
   letter-spacing: -0.05em;
@@ -224,12 +160,12 @@
 
 .missionCard {
   background: linear-gradient(145deg, #eef8ef 0%, #dff2e2 100%);
-  color: #242a2e;
+  color: var(--color-dark--0);
   border: 1px solid rgba(55, 178, 77, 0.18);
 }
 
 .visionCard {
-  background: linear-gradient(145deg, #30383d 0%, #242a2e 100%);
+  background: linear-gradient(145deg, #30383d 0%, var(--color-dark--0) 100%);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -248,8 +184,8 @@
   opacity: 0.75;
 }
 
-.missionCard h2,
-.visionCard h2 {
+.missionCard h3,
+.visionCard h3 {
   margin: 0 0 0.85rem;
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 800;
@@ -273,9 +209,9 @@
 }
 
 .team {
-  max-width: 1400px;
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: clamp(3.5rem, 7vw, 6rem) clamp(1.5rem, 6vw, 6rem);
+  padding: clamp(3.5rem, 7vw, 6rem) var(--gutter);
 }
 
 .teamEyebrow {
@@ -283,7 +219,7 @@
   align-items: center;
   gap: 0.65rem;
   margin: 0;
-  color: #2f9e44;
+  color: var(--color-brand--1-dark);
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -299,7 +235,7 @@
 
 .teamHeading {
   margin: 0.55rem 0 clamp(1.75rem, 4vw, 2.5rem);
-  color: #242a2e;
+  color: var(--color-dark--0);
   font-size: clamp(2.35rem, 5vw, 4.25rem);
   font-weight: 800;
   letter-spacing: -0.05em;
@@ -338,7 +274,7 @@
 
 .memberRole {
   margin: 0 0 0.55rem;
-  color: #2f9e44;
+  color: var(--color-brand--1-dark);
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -356,7 +292,7 @@
 
 .memberName {
   margin: 0;
-  color: #242a2e;
+  color: var(--color-dark--0);
   font-size: clamp(1.65rem, 3vw, 2.65rem);
   font-weight: 800;
   letter-spacing: -0.035em;
@@ -366,7 +302,7 @@
 .ceoDescription {
   max-width: 62ch;
   margin: 1.25rem 0 0;
-  color: #596168;
+  color: var(--color-muted);
   font-size: clamp(0.95rem, 1.1vw, 1.05rem);
   line-height: 1.75;
 }
@@ -411,49 +347,12 @@
   font-size: clamp(1.1rem, 1.7vw, 1.45rem);
 }
 
-[data-reveal] {
-  opacity: 0;
-  transition:
-    opacity 700ms cubic-bezier(0.2, 0.7, 0.25, 1),
-    transform 700ms cubic-bezier(0.2, 0.7, 0.25, 1);
-  will-change: opacity, transform;
-}
-
-[data-reveal="up"] {
-  transform: translateY(2rem);
-}
-
-[data-reveal="left"] {
-  transform: translateX(-2rem);
-}
-
-[data-reveal="right"] {
-  transform: translateX(2rem);
-}
-
-.revealVisible {
-  opacity: 1 !important;
-  transform: translate(0, 0) !important;
-}
-
 .teamGrid [data-reveal="up"]:nth-child(2) {
   transition-delay: 100ms;
 }
 
 .teamGrid [data-reveal="up"]:nth-child(3) {
   transition-delay: 200ms;
-}
-
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(1.25rem);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 @media (max-width: 800px) {
@@ -497,16 +396,6 @@
 }
 
 @media (max-width: 480px) {
-  .hero {
-    padding-right: 1.25rem;
-    padding-bottom: 1.5rem;
-    padding-left: 1.25rem;
-  }
-
-  .breadcrumb {
-    gap: 0.5rem;
-  }
-
   .aboutContent {
     padding-right: 1.25rem;
     padding-left: 1.25rem;
@@ -557,16 +446,5 @@
 
   .cardNumber {
     margin-bottom: 1.25rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .aboutImageFrame,
-  .aboutCopy,
-  [data-reveal] {
-    animation: none;
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 }

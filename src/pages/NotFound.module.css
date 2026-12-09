@@ -1,0 +1,60 @@
+.wrapper {
+  display: grid;
+  place-items: center;
+  min-height: 75vh;
+  padding: 9rem var(--gutter) 5rem;
+  background-color: var(--color-dark--0);
+  color: #fff;
+  text-align: center;
+}
+
+.card {
+  max-width: 34rem;
+}
+
+.code {
+  margin-bottom: 0.5rem;
+  color: var(--color-brand--1-light);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.title {
+  margin-bottom: 0.85rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.message {
+  margin-bottom: 2rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.homeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.35rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-brand--1);
+  color: #fff;
+  font-weight: 700;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.homeLink:hover,
+.homeLink:focus-visible {
+  background-color: var(--color-brand--1-dark);
+  transform: translateY(-2px);
+}
+
+.homeLink:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}

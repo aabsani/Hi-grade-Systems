@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { FaArrowUp, FaInstagram, FaLinkedinIn } from 'react-icons/fa6';
@@ -9,11 +8,11 @@ function Footer() {
     <footer className={styles.footer}>
       <div className={styles.footerGrid}>
         <div className={styles.location}>
-          <h1>Our Location</h1>
+          <h2>Our Location</h2>
           <p>No.1A Imo Crescent, Area 1, Garki, FCT Abuja</p>
         </div>
         <div className={styles.quickLinks}>
-          <h1>Quick Links</h1>
+          <h2>Quick Links</h2>
           <ul>
             <li><Link to="/about">About Us</Link></li>
             <li><Link to="/services">Services</Link></li>
@@ -22,7 +21,7 @@ function Footer() {
           </ul>
         </div>
         <div className={styles.workTogether}>
-          <h1>Let Us Work Together</h1>
+          <h2>Let Us Work Together</h2>
           <p>
             <a href="mailto:higradesystems@gmail.com">
               higradesystems@gmail.com
@@ -30,11 +29,13 @@ function Footer() {
           </p>
         </div>
         <div className={styles.callUs}>
-          <h1>Call Us</h1>
-          <p>+234 905 960 0327</p>
+          <h2>Call Us</h2>
+          <p>
+            <a href="tel:+2349059600327">+234 905 960 0327</a>
+          </p>
         </div>
         <div className={styles.followUs}>
-          <h1>Follow Us</h1>
+          <h2>Follow Us</h2>
           <p>
             <a
               className={styles.socialLink}
@@ -64,9 +65,9 @@ function Footer() {
             src="/images/logo.png"
             alt="Hi-Grade Systems logo"
           />
-          <h1 className={styles.companyName}>
+          <p className={styles.companyName}>
             <span>Hi-Grade</span> <span>Systems Limited</span>
-          </h1>
+          </p>
         </div>
         <div className={styles.copyright}>
           <p>

@@ -1,7 +1,7 @@
 .footer {
   border-top: 3px solid rgba(140, 233, 154, 0.55);
-  padding: 3rem clamp(1.5rem, 6vw, 6rem);
-  background-color: #2d3439;
+  padding: 3rem var(--gutter);
+  background-color: var(--color-dark--1);
   color: #fff;
 }
 
@@ -13,14 +13,14 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(9rem, 1fr));
   gap: 0 3rem;
-  max-width: 1400px;
+  max-width: var(--container-max);
   min-height: 18rem;
   margin: 0 auto;
 }
 
-.footerGrid h1 {
+.footerGrid h2 {
   margin-bottom: 0.75rem;
-  color: #8ce99a;
+  color: var(--color-brand--1-light);
   font-size: 1.25rem;
   font-weight: 800;
 }
@@ -54,14 +54,15 @@
 
 .quickLinks a:hover,
 .quickLinks a:focus-visible {
-  color: #8ce99a;
+  color: var(--color-brand--1-light);
 }
 
 .workTogether {
   grid-area: work-together;
 }
 
-.workTogether a {
+.workTogether a,
+.callUs a {
   text-decoration: underline;
   text-decoration-color: transparent;
   text-underline-offset: 0.2em;
@@ -70,8 +71,11 @@
     text-decoration-color 0.2s ease;
 }
 
-.workTogether a:hover {
-  color: #8ce99a;
+.workTogether a:hover,
+.workTogether a:focus-visible,
+.callUs a:hover,
+.callUs a:focus-visible {
+  color: var(--color-brand--1-light);
   text-decoration-color: currentColor;
 }
 
@@ -89,7 +93,7 @@
   padding-top: 1.25rem;
 }
 
-.followUs h1 {
+.followUs h2 {
   margin-bottom: 0;
 }
 
@@ -112,7 +116,7 @@
 .socialLink:hover,
 .socialLink:focus-visible {
   transform: translateY(-2px);
-  color: #8ce99a;
+  color: var(--color-brand--1-light);
 }
 
 .footerBottom {
@@ -120,7 +124,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
-  max-width: 1400px;
+  max-width: var(--container-max);
   margin: 2rem auto 0;
   padding-top: 1.5rem;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
@@ -189,7 +193,7 @@
 .backToHome:hover,
 .backToHome:focus-visible {
   transform: translateY(-2px);
-  background-color: #2f9e44;
+  background-color: var(--color-brand--1-dark);
 }
 
 .backToHome:focus-visible {

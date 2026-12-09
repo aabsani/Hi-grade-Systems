@@ -2,10 +2,10 @@ import React from 'react';
 
 function HgsDakibiyu() {
   return (
-    <main>
+    <div>
       <h1>HGS Dakibiyu</h1>
       <p>Project details coming soon...</p>
-    </main>
+    </div>
   );
 }
 
