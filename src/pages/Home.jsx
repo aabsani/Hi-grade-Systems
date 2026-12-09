@@ -54,7 +54,7 @@ function Home() {
         <div className={styles.overlay} aria-hidden="true" />
         {/* overlay content */}
         <div className={styles.homeoverlay}>
-          <h1>Welcome to Hi-Grade Systems Ltd</h1>
+          <h1>Welcome to Hi Grade Systems Ltd</h1>
           <p>
             Your one-stop destination for graded quality real estate construction
             <br />
@@ -75,9 +75,9 @@ function Home() {
         <div className={styles.container}>
           <div className={styles.innerWrapper}>
             <span className={styles.sectionEyebrow}>Who We Are</span>
-            <h2 id="about-home-title">About Hi-Grade Systems</h2>
+            <h2 id="about-home-title">About Hi Grade Systems</h2>
             <p>
-              Hi-Grade Systems Ltd is an Abuja-based company delivering
+              Hi Grade Systems Ltd is an Abuja-based company delivering
               quality across three core areas: real estate construction, fiscal
               consultancy and road maintenance. We work nationally and are
               ready to take on projects anywhere in Nigeria.
@@ -91,7 +91,7 @@ function Home() {
             <img
               src="/images/about-homepage-helmet.png"
               className={styles.aboutImage}
-              alt="Hi-Grade Systems construction professional holding a branded safety helmet"
+              alt="Hi Grade Systems construction professional holding a branded safety helmet"
             />
           </div>
         </div>

@@ -95,7 +95,7 @@ function Navbar() {
         hidden ? styles.navbarHidden : ""
       }`}
     >
-      <NavLink to="/" aria-label="Hi-Grade Systems Home">
+      <NavLink to="/" aria-label="Hi Grade Systems Home">
         <img src="/images/logo.png" alt="logo" className={styles.logo} />
       </NavLink>
 

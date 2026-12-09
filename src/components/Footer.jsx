@@ -63,15 +63,15 @@ function Footer() {
           <img
             className={styles.footerLogo}
             src="/images/logo.png"
-            alt="Hi-Grade Systems logo"
+            alt="Hi Grade Systems logo"
           />
           <p className={styles.companyName}>
-            <span>Hi-Grade</span> <span>Systems Limited</span>
+            <span>Hi Grade</span> <span>Systems Limited</span>
           </p>
         </div>
         <div className={styles.copyright}>
           <p>
-            &copy; {new Date().getFullYear()} Hi-Grade Systems Limited. All
+            &copy; {new Date().getFullYear()} Hi Grade Systems Limited. All
             rights reserved.
           </p>
           <button
