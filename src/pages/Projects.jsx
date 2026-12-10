@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { FaArrowRight, FaExpand, FaImages } from 'react-icons/fa6';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import Lightbox from '../components/Lightbox';
 import PageHero from '../components/PageHero';
 import {
@@ -22,10 +22,23 @@ const FILTERS = [
   },
 ];
 
+const VALID_CATEGORIES = new Set(['real-estate', 'road-maintenance']);
+
 function Projects() {
   const pageRef = useScrollReveal();
-  const [filter, setFilter] = useState('all');
+  const [searchParams, setSearchParams] = useSearchParams();
   const [lightboxIndex, setLightboxIndex] = useState(null);
+
+  const rawCategory = searchParams.get('category');
+  const filter = VALID_CATEGORIES.has(rawCategory) ? rawCategory : 'all';
+
+  const handleFilterChange = (nextFilter) => {
+    if (nextFilter === 'all') {
+      setSearchParams({}, { replace: true });
+    } else {
+      setSearchParams({ category: nextFilter }, { replace: true });
+    }
+  };
 
   const showRealEstate = filter === 'all' || filter === 'real-estate';
   const showRoadMaintenance =
@@ -73,7 +86,7 @@ function Projects() {
                     className={`${styles.filterBtn} ${
                       isActive ? styles.filterBtnActive : ''
                     }`}
-                    onClick={() => setFilter(item.id)}
+                    onClick={() => handleFilterChange(item.id)}
                   >
                     {item.label}
                   </button>

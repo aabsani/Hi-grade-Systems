@@ -119,10 +119,16 @@ function Home() {
             ))}
           </div>
         </div>
-        <Link to="/services" className={styles.servicesCta}>
-          <span>Explore what we do</span>
-          <FaArrowRight aria-hidden="true" />
-        </Link>
+        <div className={styles.servicesActions}>
+          <Link to="/services" className={styles.servicesCta}>
+            <span>Explore what we do</span>
+            <FaArrowRight aria-hidden="true" />
+          </Link>
+          <Link to="/projects" className={styles.projectsCta}>
+            <span>Explore Our Projects</span>
+            <FaArrowRight aria-hidden="true" />
+          </Link>
+        </div>
       </section>
     </>
   );

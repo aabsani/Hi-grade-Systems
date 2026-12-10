@@ -65,6 +65,10 @@ const SERVICES = [
       'End-to-end project management, quality assurance, and delivery',
     ],
     projectsHeading: 'Selected Projects (Abuja)',
+    projectsCta: {
+      label: 'View Real Estate Projects',
+      to: '/projects?category=real-estate',
+    },
     ordered: false,
     projects: [
       {
@@ -122,6 +126,10 @@ const SERVICES = [
     ],
     projectsHeading: 'Selected Agency Projects',
     projectsPosition: 'left',
+    projectsCta: {
+      label: 'View Road Maintenance Gallery',
+      to: '/projects?category=road-maintenance',
+    },
     ordered: false,
     projects: [
       {
@@ -296,6 +304,12 @@ function Services() {
                   <p className={styles.pillarTagline}>{service.tagline}</p>
                   <p className={styles.pillarDescription}>{service.overview}</p>
                   {projectsOnLeft && projectsBlock}
+                  {service.projectsCta && (
+                    <Link to={service.projectsCta.to} className={styles.pillarCta}>
+                      <span>{service.projectsCta.label}</span>
+                      <FaArrowRight aria-hidden="true" />
+                    </Link>
+                  )}
                 </div>
 
                 <div className={styles.pillarDetails}>

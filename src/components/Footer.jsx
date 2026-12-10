@@ -33,6 +33,9 @@ function Footer() {
           <p>
             <a href="tel:+2349059600327">+234 905 960 0327</a>
           </p>
+          <p>
+            <a href="tel:+2348033109576">+234 803 310 9576</a>
+          </p>
         </div>
         <div className={styles.followUs}>
           <h2>Follow Us</h2>
