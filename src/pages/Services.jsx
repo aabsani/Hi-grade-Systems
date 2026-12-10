@@ -19,9 +19,9 @@ const SERVICES = [
     icon: FaLandmark,
     theme: 'light',
     tagline:
-      'Strategic revenue and fiscal policy advisory for state governments and public institutions.',
+      'Revenue and fiscal policy advisory for state governments and public institutions.',
     overview:
-      "Navigating Nigeria's intergovernmental fiscal architecture requires more than theory—it demands proven institutional mastery. Led by our CEO— Alh. Abdullahi Maiunguwa— retired Director of Allocation from the Revenue Mobilisation Allocation and Fiscal Commission (RMAFC) with over 30 years in the public civil service and extensive leadership chairing and serving on FAAC committees—we help governments strengthen revenue flows, safeguard statutory entitlements, and build sustainable fiscal frameworks.",
+      "Navigating Nigeria's intergovernmental fiscal architecture requires more than theory—it demands proven institutional mastery. Led by our CEO— Alh. Abdullahi Maiunguwa— a retired Director of Allocation from the Revenue Mobilisation Allocation and Fiscal Commission (RMAFC) with over 30 years in the public civil service and extensive leadership chairing and serving on FAAC committees—we help governments strengthen revenue flows, safeguard statutory entitlements, and build sustainable fiscal frameworks.",
     capabilities: [
       'Value Added Tax (VAT) distribution analysis and enhancement for state and local governments',
       'Derivation fund monitoring, verification, and revenue enhancement',
@@ -55,7 +55,7 @@ const SERVICES = [
     icon: FaBuilding,
     theme: 'dark',
     tagline:
-      'High-value residential and commercial developments built for investors and enduring returns.',
+      'High-value residential and commercial developments built with quality finish.',
     overview:
       'We design, manage, and deliver modern residential and commercial structures defined by sound engineering, quality finishes, and timely execution.', 
     capabilities: [
@@ -148,7 +148,7 @@ function Services() {
       <PageHero
         title="Our Services"
         titleId="services-page-title"
-        image="/realestate/property-forsale-lifecamp.jpg"
+        image="/images/realestate/property-forsale-lifecamp.jpg"
         imagePosition="center 46%"
         minHeight="clamp(400px, 40vw, 560px)"
       />
@@ -367,7 +367,7 @@ function Services() {
               Whether you represent a government institution seeking fiscal
               optimization or an investor commissioning a high-quality
               development, Hi Grade Systems Ltd brings three decades of
-              credibility to your mandate.
+              experience for your service.
             </p>
           </div>
           <div className={styles.ctaActions}>

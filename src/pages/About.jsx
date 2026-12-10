@@ -6,19 +6,19 @@ const TEAM_MEMBERS = [
   {
     role: 'Data Analyst',
     name: 'Nasir Sufi, MCPN',
-    image: '/team/data-analyst.png',
+    image: '/images/team/data-analyst.png',
     alt: 'Nasir Sufi',
   },
   {
     role: 'Admin Manager',
     name: 'Nasir Sani',
-    image: '/team/admin-manager.png',
+    image: '/images/team/admin-manager.png',
     alt: 'Nasir Sani',
   },
   {
     role: 'Project Manager',
     name: 'Abdulwahab Sani',
-    image: '/team/project-manager.png',
+    image: '/images/team/project-manager.png',
     alt: 'Abdulwahab Sani',
   },
 ];
@@ -31,7 +31,7 @@ function About() {
       <PageHero
         title="About Us"
         titleId="about-title"
-        image="/images/homepage-section-bg.jpg"
+        image="/images/realestate/wuye/wuye-architects-impression.jpg"
       />
       <section className={styles.aboutContent} aria-labelledby="who-we-are">
         <div className={styles.aboutImageFrame} data-reveal="left">
@@ -109,7 +109,7 @@ function About() {
           <div className={styles.ceoImageFrame}>
             <img
               className={styles.ceoImage}
-              src="/team/ceo.png"
+              src="/images/team/ceo.png"
               alt="Alh. Abdullahi S. Maiunguwa"
             />
           </div>

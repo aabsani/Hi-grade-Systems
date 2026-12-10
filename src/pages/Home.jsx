@@ -48,7 +48,7 @@ function Home() {
             <img src="/images/homepage-cover-cropped.JPG" alt="Slide 1" />
           </SwiperSlide>
           <SwiperSlide>
-            <img src="/images/background-cover.jpeg" alt="Slide 2" />
+            <img src="/images/realestate/wuye/wuye-front-perspective.jpeg" alt="Slide 2" />
           </SwiperSlide>
         </Swiper>
         <div className={styles.overlay} aria-hidden="true" />
@@ -100,7 +100,7 @@ function Home() {
       <section className={styles.servicesSection} aria-labelledby="services-title">
         <img
           className={styles.servicesBackground}
-          src="/images/homepage-section-bg.jpg"
+          src="/images/realestate/wuye/wuye-architects-impression.jpg"
           alt=""
           aria-hidden="true"
         />
