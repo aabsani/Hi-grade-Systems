@@ -1,0 +1,675 @@
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  color: var(--color-brand--1-dark);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  width: 1.75rem;
+  height: 2px;
+  background-color: currentColor;
+  content: "";
+}
+
+.introSection {
+  background-color: #fff;
+}
+
+.introGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(3rem, 6vw, 4.5rem) var(--gutter);
+}
+
+.introHeader,
+.introBody {
+  min-width: 0;
+}
+
+.introHeading {
+  margin: 0.6rem 0 0;
+  color: var(--color-dark--0);
+  font-size: clamp(2rem, 3.8vw, 3.15rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.introHeading span {
+  color: var(--color-brand--1-dark);
+}
+
+.introBody p {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: clamp(0.96rem, 1.1vw, 1.05rem);
+  line-height: 1.8;
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+}
+
+.filterBtn {
+  padding: 0.6rem 1.05rem;
+  border: 1px solid rgba(36, 42, 46, 0.14);
+  border-radius: 999px;
+  background-color: #f4f7f4;
+  color: var(--color-dark--0);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.filterBtn:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-brand--1);
+  background-color: #eef8ef;
+  color: var(--color-brand--1-dark);
+}
+
+.filterBtn:focus-visible {
+  outline: 2px solid var(--color-brand--1-dark);
+  outline-offset: 2px;
+}
+
+.filterBtnActive {
+  border-color: var(--color-brand--1);
+  background-color: var(--color-brand--1);
+  color: #fff;
+}
+
+.filterBtnActive:hover {
+  background-color: var(--color-brand--1-dark);
+  color: #fff;
+}
+
+@keyframes fade-section {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.realEstateSection {
+  background: linear-gradient(180deg, #f6f8f6 0%, #ffffff 100%);
+  animation: fade-section 320ms ease both;
+}
+
+.sectionInner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(2.75rem, 5.5vw, 4.5rem) var(--gutter);
+}
+
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.sectionHeading {
+  margin: 0.55rem 0 0;
+  color: var(--color-dark--0);
+  font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.sectionNote {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.92rem;
+}
+
+.realEstateGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 1.85rem);
+}
+
+.projectCard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(36, 42, 46, 0.08);
+  border-radius: 1.35rem;
+  background-color: #fff;
+  box-shadow: 0 1rem 2.75rem rgba(36, 42, 46, 0.08);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.projectCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(55, 178, 77, 0.3);
+  box-shadow: 0 1.4rem 3.25rem rgba(36, 42, 46, 0.13);
+}
+
+.cardMediaLink {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-dark--0);
+}
+
+.cardImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.projectCard:hover .cardImage {
+  transform: scale(1.04);
+}
+
+.statusPill,
+.photoCountPill {
+  position: absolute;
+  top: 0.85rem;
+  z-index: 2;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.statusPill {
+  left: 0.85rem;
+  text-transform: uppercase;
+}
+
+.statusCompleted {
+  background-color: rgba(238, 248, 239, 0.95);
+  color: var(--color-brand--1-dark);
+}
+
+.statusOngoing {
+  background-color: rgba(255, 244, 230, 0.95);
+  color: #d9480f;
+}
+
+.photoCountPill {
+  right: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: rgba(17, 20, 23, 0.76);
+  color: #fff;
+  backdrop-filter: blur(4px);
+}
+
+.cardBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.4rem 1.5rem 1.55rem;
+}
+
+.cardLocation {
+  margin: 0 0 0.3rem;
+  color: var(--color-brand--1-dark);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cardTitle {
+  margin: 0 0 0.25rem;
+  color: var(--color-dark--0);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.cardScale {
+  margin: 0 0 0.75rem;
+  color: var(--color-dark--1);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.cardSummary {
+  margin: 0 0 1.25rem;
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  line-height: 1.62;
+}
+
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: auto;
+  color: var(--color-brand--1-dark);
+  font-size: 0.92rem;
+  font-weight: 800;
+  transition: gap 0.2s ease;
+}
+
+.cardLink:hover,
+.cardLink:focus-visible {
+  gap: 0.8rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.roadSection {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 5vw, 4rem) var(--gutter);
+  animation: fade-section 320ms ease both;
+}
+
+.roadPanel {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2rem, 4.5vw, 3.5rem);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.75rem;
+  background: linear-gradient(145deg, #2d3439 0%, #1d2226 100%);
+  color: #fff;
+  box-shadow: 0 1.75rem 4rem rgba(36, 42, 46, 0.22);
+}
+
+.roadPanel::before {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 10% 14%,
+    rgba(55, 178, 77, 0.22) 0%,
+    transparent 50%
+  );
+  pointer-events: none;
+  content: "";
+}
+
+.roadTopGrid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: start;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  margin-bottom: clamp(2rem, 4vw, 2.75rem);
+}
+
+.roadEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  color: var(--color-brand--1-light);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.roadEyebrow::before {
+  width: 1.75rem;
+  height: 2px;
+  background-color: currentColor;
+  content: "";
+}
+
+.roadHeading {
+  margin: 0.55rem 0 0.9rem;
+  color: #fff;
+  font-size: clamp(1.85rem, 3.6vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+
+.roadSummary {
+  max-width: 56ch;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.98rem;
+  line-height: 1.75;
+}
+
+.corridorsList {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.corridorChip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.85rem;
+  padding: 0.95rem 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.95rem;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.corridorDot {
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-top: 0.42rem;
+  border-radius: 50%;
+  background-color: var(--color-brand--1-light);
+}
+
+.corridorName {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 800;
+}
+
+.corridorDetail {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.88rem;
+}
+
+.roadGalleryHeader {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.roadGalleryTitle {
+  margin: 0;
+  color: var(--color-brand--1-light);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.roadGalleryHint {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.86rem;
+}
+
+.roadGalleryGrid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.roadTile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.9rem;
+  background-color: #161a1d;
+  cursor: pointer;
+  text-align: left;
+}
+
+.roadTile::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 45%,
+    rgba(0, 0, 0, 0.78) 100%
+  );
+  pointer-events: none;
+  content: "";
+}
+
+.roadImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.roadTile:hover .roadImage,
+.roadTile:focus-visible .roadImage {
+  transform: scale(1.05);
+}
+
+.roadTile:focus-visible {
+  outline: 3px solid var(--color-brand--1-light);
+  outline-offset: 2px;
+}
+
+.roadExpand {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.58);
+  color: #fff;
+  font-size: 0.76rem;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.roadTile:hover .roadExpand,
+.roadTile:focus-visible .roadExpand {
+  opacity: 1;
+}
+
+.roadCaption {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.65rem;
+  left: 0.75rem;
+  z-index: 2;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+.ctaSection {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem) var(--gutter) clamp(4rem, 7vw, 6rem);
+}
+
+.ctaBanner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(2rem, 4.5vw, 3.25rem);
+  border: 1px solid rgba(55, 178, 77, 0.22);
+  border-radius: 1.5rem;
+  background: linear-gradient(135deg, #eef8ef 0%, #dff2e2 100%);
+  box-shadow: 0 1.25rem 3rem rgba(36, 42, 46, 0.08);
+}
+
+.ctaContent {
+  min-width: 0;
+}
+
+.ctaHeading {
+  margin: 0.55rem 0 0.75rem;
+  color: var(--color-dark--0);
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.ctaText {
+  max-width: 60ch;
+  margin: 0;
+  color: #4d5750;
+  font-size: clamp(0.95rem, 1.1vw, 1.03rem);
+  line-height: 1.75;
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.ctaPrimary,
+.ctaSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 0.95rem 1.35rem;
+  border-radius: 0.55rem;
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.ctaPrimary {
+  border: 1px solid var(--color-brand--1);
+  background-color: var(--color-brand--1);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(55, 178, 77, 0.2);
+}
+
+.ctaPrimary:hover {
+  transform: translateY(-2px);
+  background-color: var(--color-brand--1-dark);
+}
+
+.ctaPrimary:focus-visible,
+.ctaSecondary:focus-visible {
+  outline: 3px solid var(--color-dark--0);
+  outline-offset: 3px;
+}
+
+.ctaSecondary {
+  border: 1px solid rgba(36, 42, 46, 0.25);
+  background-color: rgba(255, 255, 255, 0.75);
+  color: var(--color-dark--0);
+}
+
+.ctaSecondary:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-dark--0);
+  background-color: #fff;
+}
+
+@media (max-width: 960px) {
+  .introGrid,
+  .roadTopGrid,
+  .ctaBanner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .realEstateGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .roadGalleryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .realEstateGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .introGrid,
+  .sectionInner,
+  .roadSection,
+  .ctaSection {
+    padding-right: 1.25rem;
+    padding-left: 1.25rem;
+  }
+
+  .roadPanel {
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+  }
+
+  .roadGalleryGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ctaBanner {
+    padding: 1.5rem;
+  }
+
+  .ctaActions,
+  .ctaPrimary,
+  .ctaSecondary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .realEstateSection,
+  .roadSection {
+    animation: none;
+  }
+}

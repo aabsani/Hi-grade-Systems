@@ -1,0 +1,122 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 3rem);
+  background-color: rgba(12, 15, 18, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: min(100%, 1080px);
+  max-height: 88vh;
+  margin: 0;
+}
+
+.image {
+  display: block;
+  max-width: 100%;
+  max-height: calc(88vh - 3.5rem);
+  border-radius: 0.75rem;
+  object-fit: contain;
+  box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.5);
+}
+
+.captionBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: 100%;
+  margin-top: 0.85rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+}
+
+.counter {
+  flex: 0 0 auto;
+  color: var(--color-brand--1-light);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.closeBtn,
+.navBtn {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.closeBtn:hover,
+.closeBtn:focus-visible,
+.navBtn:hover,
+.navBtn:focus-visible {
+  border-color: var(--color-brand--1-light);
+  background-color: var(--color-brand--1);
+  color: #fff;
+}
+
+.closeBtn:focus-visible,
+.navBtn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.closeBtn {
+  top: 1.25rem;
+  right: 1.25rem;
+}
+
+.navBtn {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.prevBtn {
+  left: 1.25rem;
+}
+
+.nextBtn {
+  right: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .navBtn {
+    top: auto;
+    bottom: 1.25rem;
+    transform: none;
+  }
+
+  .prevBtn {
+    left: 1.25rem;
+  }
+
+  .nextBtn {
+    right: 1.25rem;
+  }
+
+  .figure {
+    max-height: 78vh;
+  }
+
+  .image {
+    max-height: calc(78vh - 3.5rem);
+  }
+}

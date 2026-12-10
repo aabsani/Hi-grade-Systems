@@ -148,7 +148,7 @@ function Services() {
       <PageHero
         title="Our Services"
         titleId="services-page-title"
-        image="/images/realestate/property-forsale-lifecamp.jpg"
+        image="/images/realestate/lifecamp/property-forsale-lifecamp.jpg"
         imagePosition="center 46%"
         minHeight="clamp(400px, 40vw, 560px)"
       />

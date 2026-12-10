@@ -1,12 +1,8 @@
-import React from 'react';
+import ProjectDetail from '../components/ProjectDetail';
+import { getRealEstateProject } from '../data/projects';
 
 function HgsDakibiyu() {
-  return (
-    <div>
-      <h1>HGS Dakibiyu</h1>
-      <p>Project details coming soon...</p>
-    </div>
-  );
+  return <ProjectDetail project={getRealEstateProject('hgs-dakibiyu')} />;
 }
 
 export default HgsDakibiyu;

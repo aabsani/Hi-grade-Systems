@@ -1,12 +1,8 @@
-import React from 'react';
+import ProjectDetail from '../components/ProjectDetail';
+import { getRealEstateProject } from '../data/projects';
 
 function HgsWuye() {
-  return (
-    <div>
-      <h1>HGS Wuye</h1>
-      <p>Project details coming soon...</p>
-    </div>
-  );
+  return <ProjectDetail project={getRealEstateProject('hgs-wuye')} />;
 }
 
 export default HgsWuye;
