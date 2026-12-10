@@ -67,7 +67,7 @@ function OurApproach() {
       <PageHero
         title="Our Approach"
         titleId="our-approach-title"
-        image="/images/DSC_5622.JPG"
+        image="/images/roadmaintenance/DSC_5622.JPG"
       />
 
       <section className={styles.introSection} aria-labelledby="approach-heading">
