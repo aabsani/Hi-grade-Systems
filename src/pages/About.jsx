@@ -45,7 +45,7 @@ function About() {
           <p className={styles.aboutEyebrow}>About Us</p>
           <h2 id="who-we-are">Who We Are</h2>
           <p>
-            Hi Grade Systems Ltd is an Abuja-based company delivering quality
+            Hi Grade Systems Ltd (RC 341657) is an Abuja-based company delivering quality
             across three core areas: real estate construction, fiscal
             consultancy and road maintenance. We work nationally and are ready
             to take on projects anywhere in Nigeria.
