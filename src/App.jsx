@@ -2,7 +2,6 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import About from './pages/About';
 import Contact from './pages/Contact';
-import DocumentTitle from './components/DocumentTitle';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import HgsWuye from './pages/HgsWuye';
@@ -12,6 +11,7 @@ import Projects from './pages/Projects';
 import Navbar from './components/Navbar';
 import NotFound from './pages/NotFound';
 import OurApproach from './pages/OurApproach';
+import PageMeta from './components/PageMeta';
 import ScrollToTop from './components/ScrollToTop';
 import Services from './pages/Services';
 
@@ -19,7 +19,7 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
-      <DocumentTitle />
+      <PageMeta />
       <Navbar />
       <main>
         <Routes>

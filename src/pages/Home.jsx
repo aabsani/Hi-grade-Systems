@@ -45,10 +45,16 @@ function Home() {
           className={styles.homeslider}
         >
           <SwiperSlide>
-            <img src="/images/homepage-cover-cropped.JPG" alt="Slide 1" />
+            <img
+              src="/images/homepage-cover-cropped.JPG"
+              alt="Hi Grade Systems Ltd headquarters and team in Abuja"
+            />
           </SwiperSlide>
           <SwiperSlide>
-            <img src="/images/realestate/wuye/wuye-front-perspective.jpeg" alt="Slide 2" />
+            <img
+              src="/images/realestate/wuye/wuye-front-perspective.jpeg"
+              alt="HGS Wuye modern 3-bedroom residential apartments in Abuja"
+            />
           </SwiperSlide>
         </Swiper>
         <div className={styles.overlay} aria-hidden="true" />

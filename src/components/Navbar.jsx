@@ -96,7 +96,11 @@ function Navbar() {
       }`}
     >
       <NavLink to="/" aria-label="Hi Grade Systems Home">
-        <img src="/images/logo.png" alt="logo" className={styles.logo} />
+        <img
+          src="/images/logo.png"
+          alt="Hi Grade Systems Ltd logo"
+          className={styles.logo}
+        />
       </NavLink>
 
       <ul className={styles.navLinks}>
