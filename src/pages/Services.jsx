@@ -169,17 +169,17 @@ function Services() {
           <div className={styles.introHeader} data-reveal="left">
             <p className={styles.eyebrow}>Our Services</p>
             <h2 id="services-intro-heading" className={styles.introHeading}>
-              Three Decades of Institutional Trust{' '}
+              Nearly Three Decades of Institutional Trust{' '}
               <span>&amp; Precision Delivery.</span>
             </h2>
             <p className={styles.estBadge}>
-              Founded 1996 &middot; Nationwide Capacity
+              Founded 1998 &middot; Nationwide Capacity
             </p>
           </div>
 
           <div className={styles.introBody} data-reveal="right">
             <p>
-              Founded in 1996 and headquartered in Abuja with full operational
+              Founded in 1998 and headquartered in Abuja with full operational
               capacity across Nigeria, Hi Grade Systems Ltd delivers measurable
               value across three core sectors: Fiscal Consultancy, Real Estate
               Construction, and Road Maintenance. Trusted by state governments,
@@ -380,7 +380,7 @@ function Services() {
             <p className={styles.ctaText}>
               Whether you represent a government institution seeking fiscal
               optimization or an investor commissioning a high-quality
-              development, Hi Grade Systems Ltd brings three decades of
+              development, Hi Grade Systems Ltd brings nearly three decades of
               experience for your service.
             </p>
           </div>

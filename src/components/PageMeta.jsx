@@ -9,7 +9,7 @@ const ROUTE_META = {
   '/': {
     title: SITE_NAME,
     description:
-      'Hi Grade Systems Ltd is an Abuja-based company founded in 1996, delivering fiscal consultancy, real estate construction, and infrared asphalt road maintenance across Nigeria.',
+      'Hi Grade Systems Ltd is an Abuja-based company founded in 1998, delivering fiscal consultancy, real estate construction, and infrared asphalt road maintenance across Nigeria.',
     image: DEFAULT_IMAGE,
   },
   '/about': {
