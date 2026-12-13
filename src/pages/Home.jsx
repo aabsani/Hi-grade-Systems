@@ -36,11 +36,11 @@ function Home() {
       <section className={styles.home} id="home">
         {/* carousel slider */}
         <Swiper
-          spaceBetween={30}
-          centeredSlides={true}
+          spaceBetween={0}
           pagination={{ clickable: true }}
           navigation={true}
-          loop={true}
+          rewind={true}
+          grabCursor={true}
           modules={[Pagination, Navigation]}
           className={styles.homeslider}
         >
