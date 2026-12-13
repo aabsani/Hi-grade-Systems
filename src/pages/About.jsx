@@ -48,7 +48,7 @@ function About() {
             Hi Grade Systems Ltd (RC 341657) is an Abuja-based company delivering quality
             across three core areas: real estate construction, fiscal
             consultancy and road maintenance. We work nationally and are ready
-            to take on projects anywhere in Nigeria.
+            to execute on projects anywhere in Nigeria.
           </p>
           <p>
             <strong>Real Estate Construction:</strong> Design it. Manage it. Build it. Hi Grade Systems takes your real estate
