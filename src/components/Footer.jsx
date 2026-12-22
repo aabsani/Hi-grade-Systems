@@ -23,8 +23,8 @@ function Footer() {
         <div className={styles.workTogether}>
           <h2>Let Us Work Together</h2>
           <p>
-            <a href="mailto:higradesystems@gmail.com">
-              higradesystems@gmail.com
+            <a href="mailto:info@higradesystems.com">
+              info@higradesystems.com
             </a>
           </p>
         </div>
