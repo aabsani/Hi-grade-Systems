@@ -32,8 +32,8 @@ const CONTACT_ITEMS = [
   },
   {
     label: 'Email',
-    value: 'higradesystems@gmail.com',
-    href: 'mailto:higradesystems@gmail.com',
+    value: 'info@higradesystems.com',
+    href: 'mailto:info@higradesystems.com',
     icon: FaEnvelope,
   },
 ];
